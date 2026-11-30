@@ -1,0 +1,35 @@
+.pin { 
+    display: flex; 
+    gap: .5rem; 
+}
+
+.pin .pin-box {
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    height: 3.125rem;
+    padding: 0;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: var(--radius);
+}
+
+.pin-hint {
+    display: block;
+    margin-top: .35rem;
+    font-size: .8rem;
+    color: var(--muted);
+}
+
+.pin.is-shake { animation: pin-shake .3s; }
+
+@keyframes pin-shake {
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+@media (max-width: 400px) {
+    .pin { gap: .35rem; }
+    .pin .pin-box { font-size: 1.2rem; }
+}
