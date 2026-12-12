@@ -1,4 +1,8 @@
 /* Atheus: interface principal. Carregar depois de atheus.css (usa as mesmas variáveis). */
+.ico.is-dark  { color: var(--dark); }
+.ico.is-green { color: var(--green); }
+.ico.is-red   { color: var(--red); }
+.ico.is-muted { color: var(--muted); }
 
 body.app { 
     background: var(--dark); 
@@ -192,3 +196,17 @@ body.has-open .backdrop { display: block; }
     .btable th, .btable td { padding: .5rem .6rem; }
     .grid-2 { grid-template-columns: 1fr; }
 }
+
+.field select {
+    width: 100%; padding: .75rem 1rem; font: inherit; color: var(--dark);
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+}
+.field select:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 .25rem rgba(20, 76, 68, .25); }
+
+.dlg.is-wide { width: min(560px, 94vw); }
+.wl-row { display: flex; align-items: center; gap: .75rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.wl-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.wl-sub { font-size: .78rem; color: var(--muted); }
+.wl-balance { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wl-row .ico-btn.is-del { color: var(--red); }
+.wl-actions { display: flex; align-items: center; gap: .15rem; flex-shrink: 0; }

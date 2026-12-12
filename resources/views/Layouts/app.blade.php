@@ -19,6 +19,7 @@
             <symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol>
             <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m5 5v6m4-6v6"/></symbol>
             <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+            <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="3"/><path d="M22 11h-5a2 2 0 0 0 0 4h5"/><circle cx="17.5" cy="13" r=".5"/></symbol>
         </svg>
 
         <header class="topbar">
@@ -27,6 +28,8 @@
             <button type="button" class="btn-app" data-modal="budget" data-action="{{ route('budgets.store') }}" data-method="POST" data-title="Novo orçamento">
                 <svg class="ico"><use href="#i-plus"/></svg> Novo orçamento
             </button>
+
+            <button type="button" class="btn-app is-ghost" data-modal="wallets">Carteiras</button>
 
             <div class="who">
                 <span class="avatar-sm">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
