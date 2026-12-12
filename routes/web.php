@@ -7,7 +7,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\BudgetItemController;
 use App\Http\Controllers\EntryController;
-
+use App\Http\Controllers\WalletController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -37,6 +37,10 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/itens/{item}/lancamentos', [EntryController::class, 'store'])->name('entries.store');
     Route::patch('/lancamentos/{entry}', [EntryController::class, 'update'])->name('entries.update');
     Route::delete('/lancamentos/{entry}', [EntryController::class, 'destroy'])->name('entries.destroy');
+
+    Route::post('/carteiras', [WalletController::class, 'store'])->name('wallets.store');
+    Route::patch('/carteiras/{wallet}', [WalletController::class, 'update'])->name('wallets.update');
+    Route::delete('/carteiras/{wallet}', [WalletController::class, 'destroy'])->name('wallets.destroy');
 
     Route::get('logout', [LoginController::class, 'logout'])->name('logout');
 });

@@ -68,6 +68,15 @@
             </div>
         </div>
         <div class="field">
+            <label for="e-wallet">Carteira</label>
+            <select id="e-wallet" name="wallet_id">
+                <option value="">Nenhuma Carteira</option>
+                @foreach ($wallets as $wallet)
+                    <option value="{{ $wallet->id }}">{{ $wallet->name }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="field">
             <label for="e-notes">Observações</label>
             <input id="e-notes" name="notes" maxlength="2000">
         </div>

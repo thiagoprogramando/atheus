@@ -64,12 +64,12 @@
         <table class="btable">
             <thead>
                 <tr>
-                    <th>Entrada/Saída</th>
-                    <th class="num">Valor</th>
-                    <th class="num col-more">Resto</th>
-                    <th class="num col-more">Gasto</th>
-                    <th class="num">Resto</th>
-                    <th class="col-act only-open">Ações</th>
+                    <th>ITEM</th>
+                    <th class="num">ORÇADO</th>
+                    <th class="num col-more">SALDO</th>
+                    <th class="num col-more">GASTO</th>
+                    <th class="num">SALDO</th>
+                    <th class="col-act only-open">AÇÕES</th>
                 </tr>
             </thead>
 
@@ -110,7 +110,7 @@
                             <td class="name">
                                 {{ $entry->description }}
                                 <span class="e-meta">
-                                    {{ $entry->occurred_on->format('d/m/Y') }} · {{ $entry->user?->name ?? '—' }}
+                                    · {{ $entry->wallet->name ?? 'N/a Carteira' }} · {{ $entry->occurred_on->format('d/m/Y') }} · {{ $entry->user?->name ?? '—' }}
                                 </span>
                             </td>
                             <td></td>
@@ -119,7 +119,7 @@
                             <td></td>
                             <td class="col-act">
                                 @if ($canEdit)
-                                    <button type="button" class="ico-btn" title="Editar lançamento" data-modal="entry" data-action="{{ route('entries.update', $entry) }}" data-method="PATCH" data-title="Editar lançamento" data-fill="{{ json_encode(['description' => $entry->description, 'amount' => Money::brl($entry->amount), 'occurred_on' => $entry->occurred_on->format('Y-m-d'), 'notes'       => $entry->notes]) }}">
+                                    <button type="button" class="ico-btn" title="Editar lançamento" data-modal="entry" data-action="{{ route('entries.update', $entry) }}" data-method="PATCH" data-title="Editar lançamento" data-fill="{{ json_encode(['description' => $entry->description, 'amount' => Money::brl($entry->amount), 'occurred_on' => $entry->occurred_on->format('Y-m-d'), 'notes' => $entry->notes, 'wallet_id' => $entry->wallet_id]) }}">
                                         <svg class="ico"><use href="#i-edit"/></svg>
                                     </button>
                                     <button type="button" class="ico-btn is-del" title="Excluir lançamento" data-modal="delete" data-action="{{ route('entries.destroy', $entry) }}" data-method="DELETE" data-title="Excluir lançamento" data-message="Excluir o lançamento “{{ $entry->description }}”?">

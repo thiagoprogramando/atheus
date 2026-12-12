@@ -31,4 +31,5 @@
     @endif
 
    @include('App._modals')
+   @include('App._wallets')
 @endsection

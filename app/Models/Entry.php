@@ -32,4 +32,8 @@ class Entry extends Model {
     public function budget() {
         return $this->hasOneThrough(Budget::class, BudgetItem::class, 'id', 'id', 'budget_item_id', 'budget_id');
     }
+
+    public function wallet() {
+        return $this->belongsTo(Wallet::class)->withTrashed();
+    }
 }
