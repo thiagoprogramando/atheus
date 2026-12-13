@@ -92,7 +92,7 @@
                         <td class="num {{ Money::tone($left) }}"><strong>{{ Money::brl($left) }}</strong></td>
                         <td class="col-act only-open">
                             @if ($canEdit)
-                                <button type="button" class="ico-btn is-add" title="Adicionar lançamento" data-modal="entry" data-action="{{ route('entries.store', $item) }}" data-method="POST" data-title="Novo lançamento em {{ $item->name }}">
+                                <button type="button" class="ico-btn is-add" title="Adicionar lançamento" data-modal="entry" data-budget="{{ $budget->public_id }}" data-action="{{ route('entries.store', $item) }}" data-method="POST" data-title="Novo lançamento em {{ $item->name }}">
                                     <svg class="ico"><use href="#i-plus"/></svg>
                                 </button>
                                 <button type="button" class="ico-btn" title="Editar item" data-modal="item" data-action="{{ route('items.update', $item) }}" data-method="PATCH" data-title="Editar item" data-fill="{{ json_encode(['name' => $item->name, 'base_amount' => Money::brl($item->base_amount)]) }}">
@@ -112,6 +112,12 @@
                                 <span class="e-meta">
                                     · {{ $entry->wallet->name ?? 'N/a Carteira' }} · {{ $entry->occurred_on->format('d/m/Y') }} · {{ $entry->user?->name ?? '—' }}
                                 </span>
+                                @if ($entry->category)
+                                    <span class="chip" title="{{ $entry->category->subtitle }}"
+                                        style="color: {{ $entry->category->color }};">
+                                        · {{ $entry->category->name }}
+                                    </span>
+                                @endif
                             </td>
                             <td></td>
                             <td class="col-more"></td>
@@ -119,7 +125,7 @@
                             <td></td>
                             <td class="col-act">
                                 @if ($canEdit)
-                                    <button type="button" class="ico-btn" title="Editar lançamento" data-modal="entry" data-action="{{ route('entries.update', $entry) }}" data-method="PATCH" data-title="Editar lançamento" data-fill="{{ json_encode(['description' => $entry->description, 'amount' => Money::brl($entry->amount), 'occurred_on' => $entry->occurred_on->format('Y-m-d'), 'notes' => $entry->notes, 'wallet_id' => $entry->wallet_id]) }}">
+                                    <button type="button" class="ico-btn" title="Editar lançamento" data-modal="entry" data-budget="{{ $budget->public_id }}" data-action="{{ route('entries.update', $entry) }}" data-method="PATCH" data-title="Editar lançamento" data-fill="{{ json_encode(['description' => $entry->description, 'amount' => Money::brl($entry->amount), 'occurred_on' => $entry->occurred_on->format('Y-m-d'), 'notes' => $entry->notes, 'wallet_id' => $entry->wallet_id, 'category_id' => $entry->category_id]) }}">
                                         <svg class="ico"><use href="#i-edit"/></svg>
                                     </button>
                                     <button type="button" class="ico-btn is-del" title="Excluir lançamento" data-modal="delete" data-action="{{ route('entries.destroy', $entry) }}" data-method="DELETE" data-title="Excluir lançamento" data-message="Excluir o lançamento “{{ $entry->description }}”?">

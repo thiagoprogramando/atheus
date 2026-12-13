@@ -36,4 +36,8 @@ class Entry extends Model {
     public function wallet() {
         return $this->belongsTo(Wallet::class)->withTrashed();
     }
+
+    public function category() {
+        return $this->belongsTo(Category::class);
+    }
 }

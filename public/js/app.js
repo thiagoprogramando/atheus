@@ -1,12 +1,15 @@
 (() => {
     'use strict';
 
-    const KEY    = 'atheus.openCard';
+    const KEY = 'atheus.openCard';
     let openCard = null;
 
+    /* ---------- Card: expandir / fechar ---------- */
     function openBudget(card) {
         if (openCard === card) return;
         closeBudget();
+
+        // Mantém o espaço do card no quadro, para as colunas não "pularem"
         card.parentElement.style.height = card.offsetHeight + 'px';
         card.classList.add('is-open');
         card.scrollTop = 0;
@@ -26,14 +29,32 @@
         try { sessionStorage.removeItem(KEY); } catch (_) {}
     }
 
+    /* ---------- Modais ---------- */
     function todayLocal() {
         const d = new Date();
         return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     }
 
+    // As categorias de cada orçamento vêm da página em window.ATHEUS_CATEGORIES
+    function fillCategorySelect(form, budgetId) {
+        const select = form.elements.category_id;
+        if (!select) return;
+
+        const list = (window.ATHEUS_CATEGORIES || {})[budgetId] || [];
+
+        select.length = 0;
+        select.add(new Option('Sem categoria', ''));
+        list.forEach((c) => select.add(new Option(c.name, c.id)));
+
+        // sem categorias cadastradas, o campo nem aparece
+        select.closest('.field').hidden = list.length === 0;
+    }
+
     function openModal(btn) {
         const dlg = document.getElementById('dlg-' + btn.dataset.modal);
         if (!dlg) return;
+
+        // Alguns diálogos são só listas (sem formulário)
         const form = dlg.querySelector('form');
         if (form) {
             form.reset();
@@ -41,6 +62,9 @@
 
             const spoof = form.querySelector('input[name="_method"]');
             if (spoof) spoof.value = (btn.dataset.method || 'POST').toUpperCase();
+
+            // as opções precisam existir antes de aplicar o valor salvo
+            if (dlg.id === 'dlg-entry') fillCategorySelect(form, btn.dataset.budget);
 
             const fill = btn.dataset.fill ? JSON.parse(btn.dataset.fill) : {};
             Object.entries(fill).forEach(([name, value]) => {
@@ -65,33 +89,44 @@
         if (first) first.focus();
     }
 
+    /* ---------- Eventos ---------- */
     document.addEventListener('click', (e) => {
         const modalBtn = e.target.closest('[data-modal]');
         if (modalBtn) { openModal(modalBtn); return; }
+
         const dismiss = e.target.closest('[data-dismiss]');
         if (dismiss) { dismiss.closest('dialog').close(); return; }
+
+        // clique no fundo escuro de um <dialog>
         if (e.target.tagName === 'DIALOG') { e.target.close(); return; }
+
         if (e.target.closest('[data-close]') || e.target.classList.contains('backdrop')) {
             closeBudget();
             return;
         }
+
         const card = e.target.closest('[data-card]');
         if (card && !card.classList.contains('is-open')) openBudget(card);
     });
 
+    // Esc fecha primeiro o modal (nativo) e, sem modal aberto, o card
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !document.querySelector('dialog[open]')) closeBudget();
+
         if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-card]:not(.is-open)')) {
             e.preventDefault();
             openBudget(e.target);
         }
     });
 
+    // Depois de salvar, a página recarrega: reabre o card em que a pessoa estava
     document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('[data-card]').forEach((c) => c.setAttribute('tabindex', '0'));
+
         let id = null;
         try { id = sessionStorage.getItem(KEY); } catch (_) {}
         if (!id) return;
+
         const card = document.querySelector('[data-card][data-id="' + id + '"]');
         if (card) openBudget(card);
     });

@@ -10,14 +10,26 @@ use Illuminate\Support\Facades\Gate;
 
 class BudgetController extends Controller {
 
-    public function index(Request $request) {
-        
-        $budgets = $request->user()->budgets()->whereNull('budgets.archived_at')->with(['items' => fn ($q) => $q->withSum('entries as spent', 'amount'), 'items.entries' => fn ($q) => $q->with(['user:id,name', 'wallet:id,name,deleted_at'])])->orderByDesc('budgets.updated_at')->get();
-        $wallets = $request->user()->wallets()->withSpent()->orderBy('name')->get();
-        return view('App.index', [
-            'budgets' => $budgets,
-            'wallets' => $wallets
-        ]);
+    public function index(Request $request)
+    {
+        $budgets = $request->user()->budgets()
+            ->whereNull('budgets.archived_at')
+            ->with([
+                'categories', // categorias do dono do orçamento: alimentam o seletor do lançamento
+                'items' => fn ($q) => $q->withSum('entries as spent', 'amount'),
+                'items.entries' => fn ($q) => $q->with([
+                    'user:id,name',
+                    'wallet:id,name,deleted_at',
+                    'category:id,name,subtitle,color', // o label que aparece na linha do lançamento
+                ]),
+            ])
+            ->orderByDesc('budgets.updated_at')
+            ->get();
+
+        $wallets    = $request->user()->wallets()->withSpent()->orderBy('name')->get();
+        $categories = $request->user()->categories;
+
+        return view('App.index', compact('budgets', 'wallets', 'categories'));
     }
 
     public function store(Request $request) {

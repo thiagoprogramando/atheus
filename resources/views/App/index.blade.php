@@ -30,6 +30,14 @@
         </div>
     @endif
 
-   @include('App._modals')
-   @include('App._wallets')
+    @include('App._modals')
+    @include('App._wallets')
+    @include('App._categories')
+
+    @php
+        $categoryMap = $budgets->mapWithKeys(fn ($b) => [
+            $b->public_id => $b->categories->map(fn ($c) => ['id' => $c->id, 'name' => $c->name])->values(),
+        ]);
+    @endphp
+    <script>window.ATHEUS_CATEGORIES = {{ \Illuminate\Support\Js::from($categoryMap) }};</script>
 @endsection

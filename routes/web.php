@@ -8,6 +8,7 @@ use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\BudgetItemController;
 use App\Http\Controllers\EntryController;
 use App\Http\Controllers\WalletController;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -41,6 +42,10 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/carteiras', [WalletController::class, 'store'])->name('wallets.store');
     Route::patch('/carteiras/{wallet}', [WalletController::class, 'update'])->name('wallets.update');
     Route::delete('/carteiras/{wallet}', [WalletController::class, 'destroy'])->name('wallets.destroy');
+
+    Route::post('/categorias', [CategoryController::class, 'store'])->name('categories.store');
+    Route::patch('/categorias/{category}', [CategoryController::class, 'update'])->name('categories.update');
+    Route::delete('/categorias/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
 
     Route::get('logout', [LoginController::class, 'logout'])->name('logout');
 });

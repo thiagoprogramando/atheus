@@ -30,6 +30,7 @@
             </button>
 
             <button type="button" class="btn-app is-ghost" data-modal="wallets">Carteiras</button>
+            <button type="button" class="btn-app is-ghost" data-modal="categories">Categorias</button>
 
             <div class="who">
                 <span class="avatar-sm">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>

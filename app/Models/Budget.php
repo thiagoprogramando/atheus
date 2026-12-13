@@ -55,4 +55,8 @@ class Budget extends Model {
     public function unarchive(): void {
         $this->update(['archived_at' => null]);
     }
+
+    public function categories() {
+        return $this->hasMany(Category::class, 'user_id', 'owner_id')->orderBy('name');
+    }
 }
