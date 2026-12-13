@@ -77,10 +77,13 @@
             </select>
         </div>
         <div class="field">
+            <label for="e-category">Nenhuma Categoria</label>
+            <select id="e-category" name="category_id"></select>
+        </div>
+        <div class="field">
             <label for="e-notes">Observações</label>
             <input id="e-notes" name="notes" maxlength="2000">
         </div>
-        <p class="dlg-hint">Use valor negativo para estorno.</p>
 
         <div class="dlg-actions">
             <button type="button" class="btn-app is-outline" data-dismiss>Cancelar</button>
