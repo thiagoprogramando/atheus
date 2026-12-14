@@ -130,4 +130,65 @@
         const card = document.querySelector('[data-card][data-id="' + id + '"]');
         if (card) openBudget(card);
     });
+
+        /* ---------- Menu superior (celular e tablet) ---------- */
+    const menuBtn = document.querySelector('[data-menu-toggle]');
+    const topnav  = document.getElementById('topnav');
+
+    function setMenu(open) {
+        topnav.classList.toggle('is-open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    }
+
+    if (menuBtn && topnav) {
+        menuBtn.addEventListener('click', () => setMenu(!topnav.classList.contains('is-open')));
+
+        // escolher uma opção que abre diálogo fecha o painel
+        topnav.addEventListener('click', (e) => {
+            if (e.target.closest('[data-modal]')) setMenu(false);
+        });
+
+        // toque fora da barra e Esc também fecham
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.topbar')) setMenu(false);
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') setMenu(false);
+        });
+
+        // ao girar o celular ou alargar a janela, volta ao estado fechado
+        window.matchMedia('(min-width: 900px)').addEventListener('change', (e) => {
+            if (e.matches) setMenu(false);
+        });
+    }
+
+        /* ---------- Menu da conta (desktop) ---------- */
+    const userMenu = document.querySelector('[data-usermenu]');
+
+    if (userMenu) {
+        const userBtn = userMenu.querySelector('[data-usermenu-toggle]');
+        const isMobileNav = () => window.matchMedia('(max-width: 899.98px)').matches;
+
+        const setUserMenu = (open) => {
+            userMenu.classList.toggle('is-open', open);
+            userBtn.setAttribute('aria-expanded', String(open));
+        };
+
+        userBtn.addEventListener('click', () => {
+            if (isMobileNav()) return; // no celular a lista já fica aberta dentro do painel
+            setUserMenu(!userMenu.classList.contains('is-open'));
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('[data-usermenu]')) setUserMenu(false);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && userMenu.classList.contains('is-open')) {
+                setUserMenu(false);
+                userBtn.focus();
+            }
+        });
+    }
 })();

@@ -12,7 +12,7 @@ class LoginController extends Controller {
     public function index () {
 
         if (Auth::check()) {
-            echo "Logado";
+            return redirect()->route('app');
         }
 
         return view('Auth.login');

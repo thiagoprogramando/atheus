@@ -11,11 +11,12 @@ body.app {
 body.app.has-open { overflow: hidden; }
 
 /* ---------- Topbar ---------- */
+/* ---------- Topbar ---------- */
 .topbar {
     position: sticky; top: 0; z-index: 20;
     display: flex; align-items: center; gap: 1rem;
     padding: .75rem 1.5rem;
-    background: var(--green); color: var(--white);
+    background: var(--dark);
     border-bottom: 1px solid rgba(252, 252, 252, .12);
 }
 .topbar .brand {
@@ -23,11 +24,112 @@ body.app.has-open { overflow: hidden; }
     font-size: 1.25rem; font-weight: 700; letter-spacing: .02em;
     color: var(--white); text-decoration: none;
 }
-.who { display: flex; align-items: center; gap: .6rem; font-size: .9rem; }
+
+.topnav { display: flex; align-items: center; gap: .75rem; }
+.topnav form { margin: 0; }
+
 .avatar-sm {
     width: 2rem; height: 2rem; border-radius: 50%;
-    display: grid; place-items: center;
+    display: grid; place-items: center; flex-shrink: 0;
     background: var(--green); font-weight: 700; font-size: .8rem;
+}
+
+/* Botão do menu: escondido no desktop */
+.menu-toggle {
+    display: none; place-items: center;
+    width: 2.75rem; height: 2.75rem; padding: 0;
+    color: var(--white); background: transparent;
+    border: 1px solid rgba(252, 252, 252, .35); border-radius: var(--radius);
+    cursor: pointer;
+}
+.menu-toggle:hover { background: rgba(252, 252, 252, .1); }
+.menu-toggle:focus-visible { outline: none; box-shadow: 0 0 0 .25rem rgba(20, 76, 68, .45); }
+.menu-toggle .ico-close { display: none; }
+.menu-toggle[aria-expanded="true"] .ico-menu { display: none; }
+.menu-toggle[aria-expanded="true"] .ico-close { display: block; }
+
+/* Menu da conta (avatar + nome) */
+.usermenu { position: relative; }
+.usermenu-btn {
+    display: flex; align-items: center; gap: .6rem;
+    padding: .3rem .7rem .3rem .3rem;
+    font: inherit; font-size: .9rem; color: var(--white);
+    background: transparent;
+    border: 1px solid rgba(252, 252, 252, .25); border-radius: 999px;
+    cursor: pointer;
+}
+.usermenu-btn:hover { background: rgba(252, 252, 252, .1); }
+.usermenu-btn:focus-visible { outline: none; box-shadow: 0 0 0 .25rem rgba(20, 76, 68, .45); }
+.usermenu-btn .ico-chevron { transition: transform .15s; }
+.usermenu.is-open .ico-chevron { transform: rotate(180deg); }
+
+.usermenu-list {
+    display: none;
+    position: absolute; right: 0; top: calc(100% + .5rem); z-index: 30;
+    min-width: 220px; padding: .4rem;
+    background: var(--white); color: var(--dark);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .45);
+}
+.usermenu.is-open .usermenu-list { display: block; }
+
+.usermenu-list a,
+.usermenu-list button,
+.usermenu-list .is-soon {
+    display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+    width: 100%; padding: .6rem .75rem;
+    font: inherit; font-size: .92rem; text-align: left;
+    color: var(--dark); text-decoration: none;
+    background: transparent; border: 0; border-radius: .5rem;
+    cursor: pointer;
+}
+.usermenu-list a:hover,
+.usermenu-list button:hover { background: #EDEDE6; }
+.usermenu-list .is-soon { color: var(--muted); cursor: default; }
+.usermenu-list .is-soon small { font-size: .7rem; }
+.usermenu-list .is-danger { color: var(--red); }
+.usermenu-list hr { margin: .4rem 0; border: 0; border-top: 1px solid var(--line); }
+.usermenu-list form { margin: 0; }
+
+/* Celular e tablet: o menu vira um painel sob a barra */
+@media (max-width: 899.98px) {
+    .topbar { padding: .6rem 1rem; }
+    .menu-toggle { display: inline-grid; }
+
+    .topnav {
+        display: none;
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: .5rem;
+        padding: 1rem;
+        max-height: calc(100vh - 4rem); overflow-y: auto;
+        background: var(--dark);
+        border-bottom: 1px solid rgba(252, 252, 252, .12);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, .45);
+    }
+    .topnav.is-open { display: flex; }
+
+    .topnav > .btn-app { width: 100%; min-height: 2.75rem; justify-content: flex-start; }
+
+    /* no painel, o menu da conta vira lista aberta, separada por uma linha */
+    .usermenu { margin-top: .25rem; padding-top: .75rem; border-top: 1px solid rgba(252, 252, 252, .12); }
+    .usermenu-btn { width: 100%; padding: 0 0 .5rem; border: 0; pointer-events: none; }
+    .usermenu-btn .ico-chevron { display: none; }
+
+    .usermenu-list {
+        display: block; position: static; min-width: 0; padding: 0;
+        background: transparent; color: var(--white); box-shadow: none;
+    }
+    .usermenu-list a,
+    .usermenu-list button,
+    .usermenu-list .is-soon { min-height: 2.75rem; color: var(--white); }
+    .usermenu-list a:hover,
+    .usermenu-list button:hover { background: rgba(252, 252, 252, .1); }
+    .usermenu-list .is-soon { color: rgba(252, 252, 252, .6); }
+    .usermenu-list hr { border-top-color: rgba(252, 252, 252, .12); }
+
+    /* vermelho só como fundo, com texto branco, para ter contraste no painel escuro */
+    .usermenu-list .is-danger { justify-content: center; margin-top: .25rem; color: var(--white); background: var(--red); }
+    .usermenu-list .is-danger:hover { background: #6f0303; }
 }
 
 .wrap { max-width: 1400px; margin: 0 auto; padding: 1.5rem; }
