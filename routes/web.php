@@ -31,6 +31,11 @@ Route::middleware(['auth'])->group(function () {
     Route::patch('/orcamentos/{budget}', [BudgetController::class, 'update'])->name('budgets.update');
     Route::delete('/orcamentos/{budget}', [BudgetController::class, 'destroy'])->name('budgets.destroy');
 
+    Route::get('/arquivados', [BudgetController::class, 'archived'])->name('budgets.archived');
+    Route::post('/orcamentos/{budget}/copiar', [BudgetController::class, 'copy'])->name('budgets.copy');
+    Route::post('/orcamentos/{budget}/arquivar', [BudgetController::class, 'archive'])->name('budgets.archive');
+    Route::post('/orcamentos/{budget}/desarquivar', [BudgetController::class, 'unarchive'])->name('budgets.unarchive');
+
     Route::post('/orcamentos/{budget}/itens', [BudgetItemController::class, 'store'])->name('items.store');
     Route::patch('/itens/{item}', [BudgetItemController::class, 'update'])->name('items.update');
     Route::delete('/itens/{item}', [BudgetItemController::class, 'destroy'])->name('items.destroy');

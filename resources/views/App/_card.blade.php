@@ -35,12 +35,25 @@
             @endif
 
             @if ($isOwner)
-                <button type="button" class="ico-btn" title="Editar orçamento" data-modal="budget" data-action="{{ route('budgets.update', $budget) }}" data-method="PATCH" data-title="Editar orçamento" data-fill="{{ json_encode([ 'name' => $budget->name, 'description' => $budget->description, 'base_amount' => Money::brl($budget->base_amount)]) }}">
-                    <svg class="ico"><use href="#i-edit"/></svg>
-                </button>
+                <form method="POST" action="{{ route('budgets.archive', $budget) }}">
+                    @csrf
+                    <button type="submit" class="ico-btn" title="Arquivar orçamento">
+                        <svg class="ico"><use href="#i-archive"/></svg>
+                    </button>
 
-                <button type="button" class="ico-btn is-del" title="Excluir orçamento" data-modal="delete" data-action="{{ route('budgets.destroy', $budget) }}" data-method="DELETE" data-title="Excluir orçamento" data-message="Excluir “{{ $budget->name }}” com todos os itens e lançamentos?">
-                    <svg class="ico"><use href="#i-trash"/></svg>
+                    <button type="button" class="ico-btn" title="Editar orçamento" data-modal="budget" data-action="{{ route('budgets.update', $budget) }}" data-method="PATCH" data-title="Editar orçamento" data-fill="{{ json_encode([ 'name' => $budget->name, 'description' => $budget->description, 'base_amount' => Money::brl($budget->base_amount)]) }}">
+                        <svg class="ico"><use href="#i-edit"/></svg>
+                    </button>
+
+                    <button type="button" class="ico-btn is-del" title="Excluir orçamento" data-modal="delete" data-action="{{ route('budgets.destroy', $budget) }}" data-method="DELETE" data-title="Excluir orçamento" data-message="Excluir “{{ $budget->name }}” com todos os itens e lançamentos?">
+                        <svg class="ico"><use href="#i-trash"/></svg>
+                    </button>
+                </form>
+            @endif
+
+            @if ($canEdit)
+                <button type="button" class="ico-btn" title="Copiar orçamento" data-modal="budget" data-action="{{ route('budgets.copy', $budget) }}" data-method="POST" data-title="Copiar orçamento" data-fill="{{ json_encode(['name' => mb_substr('Cópia de ' . $budget->name, 0, 255), 'description' => $budget->description, 'base_amount' => Money::brl($budget->base_amount)]) }}">
+                    <svg class="ico"><use href="#i-copy"/></svg>
                 </button>
             @endif
 

@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
 </head>
 <body class="app">
-    {{-- Ícones (sprite). Uso: <svg class="ico"><use href="#i-plus"/></svg> --}}
+
     <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
         <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
         <symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol>
@@ -17,22 +17,18 @@
         <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
         <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
         <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
-        <symbol id="i-wallet" viewBox="0 0 24 24">
-            <rect x="2" y="5" width="20" height="15" rx="3"/>
-            <path d="M22 11h-5a2 2 0 0 0 0 4h5"/>
-            <circle cx="17.5" cy="13" r=".5"/>
-        </symbol>
-        <symbol id="i-tag" viewBox="0 0 24 24">
-            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
-            <path d="M7 7h.01"/>
-        </symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="3"/><path d="M22 11h-5a2 2 0 0 0 0 4h5"/><circle cx="17.5" cy="13" r=".5"/></symbol>
+        <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><path d="M7 7h.01"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+        <symbol id="i-archive" viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><rect x="1" y="3" width="22" height="5"/><path d="M10 12h4"/></symbol>
+        <symbol id="i-restore" viewBox="0 0 24 24"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
     </svg>
 
-    {{-- Links do menu da conta. Cada um só vira link quando a rota existir; antes disso aparece "em breve". --}}
     @php
         $accountLinks = [
             'Perfil'        => 'profile.edit',
             'Configurações' => 'settings.index',
+            'Arquivados'    => 'budgets.archived',
             'Assinaturas'   => 'subscriptions.index',
         ];
     @endphp
@@ -40,20 +36,13 @@
     <header class="topbar">
         <a class="brand" href="{{ route('budgets.index') }}">{{ config('app.name', 'Atheus') }}</a>
 
-        {{-- Só aparece no celular/tablet: abre e fecha o menu --}}
-        <button type="button" class="menu-toggle" data-menu-toggle
-                aria-controls="topnav" aria-expanded="false" aria-label="Abrir menu">
+        <button type="button" class="menu-toggle" data-menu-toggle aria-controls="topnav" aria-expanded="false" aria-label="Abrir menu">
             <svg class="ico ico-menu"><use href="#i-menu"/></svg>
             <svg class="ico ico-close"><use href="#i-x"/></svg>
         </button>
 
-        {{-- Mesmo conteúdo nas duas telas: na larga fica em linha, na estreita vira painel --}}
         <nav class="topnav" id="topnav" aria-label="Menu principal">
-            <button type="button" class="btn-app"
-                    data-modal="budget"
-                    data-action="{{ route('budgets.store') }}"
-                    data-method="POST"
-                    data-title="Novo orçamento">
+            <button type="button" class="btn-app" data-modal="budget" data-action="{{ route('budgets.store') }}" data-method="POST" data-title="Novo orçamento">
                 <svg class="ico"><use href="#i-plus"/></svg> Novo orçamento
             </button>
 
@@ -65,10 +54,8 @@
                 <svg class="ico"><use href="#i-tag"/></svg> Categorias
             </button>
 
-            {{-- Menu da conta: avatar + nome. No desktop é um dropdown; no celular a lista fica aberta no painel --}}
             <div class="usermenu" data-usermenu>
-                <button type="button" class="usermenu-btn" data-usermenu-toggle
-                        aria-expanded="false" aria-controls="usermenu-list">
+                <button type="button" class="usermenu-btn" data-usermenu-toggle aria-expanded="false" aria-controls="usermenu-list">
                     <span class="avatar-sm">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
                     <span class="who-name">{{ auth()->user()->name }}</span>
                     <svg class="ico ico-chevron"><use href="#i-chevron"/></svg>
