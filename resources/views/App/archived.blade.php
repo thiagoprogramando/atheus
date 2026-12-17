@@ -1,5 +1,5 @@
 @use('App\Support\Money')
-@extends('layouts.app')
+@extends('Layouts.app')
 
 @section('title', 'Arquivados · ' . config('app.name', 'Atheus'))
 
@@ -42,8 +42,8 @@
                         <div class="arch-actions">
                             <form method="POST" action="{{ route('budgets.unarchive', $budget) }}">
                                 @csrf
-                                <button type="submit" class="btn-app is-ghost">
-                                    <svg class="ico"><use href="#i-restore"/></svg> Desarquivar
+                                <button type="submit" class="btn-app">
+                                    <svg class="ico s-green"><use href="#i-restore"/></svg> Desarquivar
                                 </button>
                             </form>
 
