@@ -1,5 +1,5 @@
 @use('App\Support\Money')
-@extends('layouts.app')
+@extends('Layouts.app')
 
 @section('title', 'Arquivados · ' . config('app.name', 'Atheus'))
 
