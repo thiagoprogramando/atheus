@@ -88,5 +88,6 @@
     <div class="backdrop"></div>
 
     <script src="{{ asset('js/app.js') }}?v={{ filemtime(public_path('js/app.js')) }}"></script>
+    <script src="{{ asset('js/mask.js') }}?v={{ filemtime(public_path('js/mask.js')) }}"></script>
 </body>
 </html>
