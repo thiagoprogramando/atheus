@@ -51,6 +51,10 @@
                 </form>
             @endif
 
+            <a class="ico-btn" href="{{ route('budgets.report', $budget) }}" title="Relatório">
+                <svg class="ico"><use href="#i-chart"/></svg>
+            </a>
+
             @if ($canEdit)
                 <button type="button" class="ico-btn" title="Copiar orçamento" data-modal="budget" data-action="{{ route('budgets.copy', $budget) }}" data-method="POST" data-title="Copiar orçamento" data-fill="{{ json_encode(['name' => mb_substr('Cópia de ' . $budget->name, 0, 255), 'description' => $budget->description, 'base_amount' => Money::brl($budget->base_amount)]) }}">
                     <svg class="ico"><use href="#i-copy"/></svg>

@@ -9,6 +9,7 @@ use App\Http\Controllers\BudgetItemController;
 use App\Http\Controllers\EntryController;
 use App\Http\Controllers\WalletController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -51,6 +52,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/categorias', [CategoryController::class, 'store'])->name('categories.store');
     Route::patch('/categorias/{category}', [CategoryController::class, 'update'])->name('categories.update');
     Route::delete('/categorias/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
+
+    Route::get('/orcamentos/{budget}/relatorio', [ReportController::class, 'budget'])->name('budgets.report');
 
     Route::get('logout', [LoginController::class, 'logout'])->name('logout');
 });

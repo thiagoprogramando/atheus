@@ -314,3 +314,42 @@ body.has-open .backdrop { display: block; }
 @media (max-width: 599.98px) {
     .arch-row { flex-direction: column; align-items: stretch; }
 }
+
+.ico-btn { text-decoration: none; }
+
+.rep-card { background: var(--white); color: var(--dark); border-radius: 1rem; padding: 1.25rem; margin-bottom: 1.25rem; }
+.rep-card h2 { margin: 0 0 1rem; font-size: 1.05rem; }
+.rep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+.rep-grid .rep-card { margin-bottom: 0; }
+.rep-sub { display: block; font-size: .75rem; font-weight: 400; color: var(--muted); }
+.muted { color: var(--muted); }
+.nowrap { white-space: nowrap; }
+
+/* gráfico de barras */
+.bar-row { margin-bottom: 1rem; }
+.bar-head { display: flex; justify-content: space-between; gap: .75rem; margin-bottom: .3rem; font-size: .9rem; }
+.bar-label { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.bar-value { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar-value small { color: var(--muted); }
+.bar-track { height: .7rem; background: #E4E4DC; border-radius: .35rem; overflow: hidden; }
+.bar-track > i { display: block; height: 100%; border-radius: .35rem; }
+
+/* quatro indicadores */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 1.25rem; }
+.kpi { display: flex; flex-direction: column; justify-content: space-between; gap: .35rem; min-height: 9rem; padding: 1.1rem 1.25rem; background: var(--white); color: var(--dark); border-radius: 1rem; }
+.kpi-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.kpi strong { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.kpi small { font-size: .8rem; color: var(--muted); }
+
+.tag-over { display: inline-block; padding: .1rem .55rem; font-size: .7rem; font-weight: 600; color: var(--white); background: var(--red); border-radius: 999px; }
+
+.fb-box { width: 100%; min-height: 7rem; padding: .75rem 1rem; font: inherit; color: var(--muted); background: #F7F7F2; border: 1px dashed var(--line); border-radius: var(--radius); resize: vertical; }
+
+@media (max-width: 899.98px) {
+    .rep-grid { grid-template-columns: 1fr; }
+    .kpis { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 599.98px) {
+    .kpis { grid-template-columns: 1fr; }
+    .kpi { min-height: 0; }
+}
